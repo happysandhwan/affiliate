@@ -83,7 +83,7 @@ export default function HomePage() {
       </nav>
 
       {/* Ultra Modern Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      <section className="relative py-16 overflow-hidden">
         {/* Animated Background */}
         <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900"></div>
         <div className="absolute inset-0 opacity-20">
@@ -100,10 +100,10 @@ export default function HomePage() {
           <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-gradient-to-r from-cyan-500/20 to-blue-500/20 rounded-full blur-3xl animate-pulse delay-500"></div>
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             {/* Left Content */}
-            <div className="text-center lg:text-left space-y-8">
+            <div className="text-center lg:text-left space-y-6">
               {/* Animated Badge */}
               <div className="inline-flex items-center bg-gradient-to-r from-blue-500/20 to-purple-500/20 backdrop-blur-sm rounded-full px-6 py-3 border border-white/20">
                 <div className="w-2 h-2 bg-green-400 rounded-full mr-3 animate-pulse"></div>
@@ -112,7 +112,7 @@ export default function HomePage() {
 
               {/* Main Headline with Animation */}
               <div className="space-y-4">
-                <h1 className="text-5xl md:text-7xl lg:text-8xl font-black leading-tight">
+                <h1 className="text-4xl md:text-5xl lg:text-6xl font-black leading-tight">
                   <span className="block text-white">Discover</span>
                   <span className="block bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 bg-clip-text text-transparent animate-gradient">
                     Amazing Tech
@@ -120,7 +120,7 @@ export default function HomePage() {
                 </h1>
               </div>
 
-              <p className="text-xl md:text-2xl text-gray-300 max-w-2xl leading-relaxed">
+              <p className="text-lg md:text-xl text-gray-300 max-w-xl leading-relaxed">
                 Experience the future of technology with our curated collection of premium electronics from the world's leading brands
               </p>
 
@@ -141,14 +141,14 @@ export default function HomePage() {
               </div>
 
               {/* Animated Stats */}
-              <div className="grid grid-cols-3 gap-8 pt-8">
+              <div className="grid grid-cols-3 gap-6 pt-4">
                 {[
                   { number: "24+", label: "Products", color: "from-blue-400 to-cyan-400" },
                   { number: "14+", label: "Brands", color: "from-purple-400 to-pink-400" },
                   { number: "10+", label: "Categories", color: "from-orange-400 to-red-400" }
                 ].map((stat, index) => (
                   <div key={index} className="text-center lg:text-left group">
-                    <div className={`text-3xl font-black bg-gradient-to-r ${stat.color} bg-clip-text text-transparent group-hover:scale-110 transition-transform duration-300`}>
+                    <div className={`text-2xl font-black bg-gradient-to-r ${stat.color} bg-clip-text text-transparent group-hover:scale-110 transition-transform duration-300`}>
                       {stat.number}
                     </div>
                     <div className="text-gray-400 text-sm font-medium">{stat.label}</div>
@@ -159,14 +159,14 @@ export default function HomePage() {
 
             {/* Right Content - Interactive Search Panel */}
             <div className="relative">
-              <div className="bg-white/10 backdrop-blur-xl rounded-3xl p-8 border border-white/20 shadow-2xl">
-                <div className="text-center mb-8">
-                  <h3 className="text-2xl font-bold text-white mb-2">Find Your Perfect Match</h3>
-                  <p className="text-gray-300">Discover products tailored to your needs</p>
+              <div className="bg-white/10 backdrop-blur-xl rounded-2xl p-6 border border-white/20 shadow-2xl">
+                <div className="text-center mb-6">
+                  <h3 className="text-xl font-bold text-white mb-2">Find Your Perfect Match</h3>
+                  <p className="text-gray-300 text-sm">Discover products tailored to your needs</p>
                 </div>
 
                 {/* Modern Search Bar */}
-                <div className="mb-8">
+                <div className="mb-6">
                   <div className="relative group">
                     <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5 group-hover:text-white transition-colors" />
                     <input
@@ -174,22 +174,22 @@ export default function HomePage() {
                       placeholder="Search for products, brands, or categories..."
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      className="w-full pl-12 pr-4 py-4 text-lg rounded-2xl border-0 bg-white/20 backdrop-blur-sm text-white placeholder-gray-300 focus:ring-2 focus:ring-blue-500 focus:bg-white/30 transition-all duration-300"
+                      className="w-full pl-12 pr-4 py-3 text-sm rounded-xl border-0 bg-white/20 backdrop-blur-sm text-white placeholder-gray-300 focus:ring-2 focus:ring-blue-500 focus:bg-white/30 transition-all duration-300"
                     />
                   </div>
                 </div>
 
                 {/* Category Grid with Hover Effects */}
-                <div className="space-y-4">
-                  <h4 className="font-semibold text-lg text-white mb-4">Popular Categories</h4>
-                  <div className="grid grid-cols-2 gap-3">
+                <div className="space-y-3">
+                  <h4 className="font-semibold text-white mb-3">Popular Categories</h4>
+                  <div className="grid grid-cols-2 gap-2">
                     {["Smartphones", "Laptops", "Audio", "Gaming", "Wearables", "Cameras"].map((category, index) => (
                       <button
                         key={category}
-                        className="group relative p-4 bg-white/10 hover:bg-white/20 rounded-xl border border-white/20 text-white font-medium transition-all duration-300 hover:scale-105 hover:shadow-lg"
+                        className="group relative p-3 bg-white/10 hover:bg-white/20 rounded-lg border border-white/20 text-white font-medium transition-all duration-300 hover:scale-105 hover:shadow-lg text-sm"
                       >
                         <span className="relative z-10">{category}</span>
-                        <div className="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div className="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                       </button>
                     ))}
                   </div>
@@ -197,8 +197,8 @@ export default function HomePage() {
               </div>
 
               {/* Floating Elements */}
-              <div className="absolute -top-4 -right-4 w-8 h-8 bg-gradient-to-r from-yellow-400 to-orange-400 rounded-full animate-bounce"></div>
-              <div className="absolute -bottom-4 -left-4 w-6 h-6 bg-gradient-to-r from-pink-400 to-purple-400 rounded-full animate-bounce delay-300"></div>
+              <div className="absolute -top-2 -right-2 w-6 h-6 bg-gradient-to-r from-yellow-400 to-orange-400 rounded-full animate-bounce"></div>
+              <div className="absolute -bottom-2 -left-2 w-4 h-4 bg-gradient-to-r from-pink-400 to-purple-400 rounded-full animate-bounce delay-300"></div>
             </div>
           </div>
         </div>
